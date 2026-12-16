@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد عزالدين | التنجيم التقليدي</title>
+<meta name="description" content="أساسيات التنجيم التقليدي العربي الإسلامي وقراءة الخرائط بمنهج الحكماء القدماء، مع تطبيق ميزان السماء ومقالات وشروحات مجانية. إعداد محمد عزالدين.">
+<meta property="og:title" content="محمد عزالدين | التنجيم التقليدي">
+<meta property="og:description" content="تطبيق ميزان السماء ومقالات وشروحات مجانية في التنجيم التقليدي العربي الإسلامي.">
+<meta property="og:type" content="website">
+<style>
+:root{--navy:#0b1226;--navy2:#131c3a;--gold:#d4af37;--gold2:#ffe9a8;--ink:#f4ecd8;--muted:#c9c2ab;--card:#18224a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,var(--navy),var(--navy2));color:var(--ink);line-height:1.9}
+.hero{position:relative;overflow:hidden;text-align:center;padding:34px 16px 40px;background:
+ radial-gradient(ellipse 70% 45% at 50% -5%,rgba(212,175,55,.28),transparent 65%),
+ radial-gradient(ellipse 55% 40% at 85% 30%,rgba(47,90,160,.45),transparent 70%),
+ radial-gradient(ellipse 55% 40% at 12% 65%,rgba(90,50,140,.35),transparent 70%),
+ linear-gradient(180deg,#070d22 0%,#0b1226 55%,#131c3a 100%);
+ border-bottom:2px solid rgba(212,175,55,.55)}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:860px;margin:0 auto}
+.kicker{color:var(--gold2);letter-spacing:.5px;font-size:1rem;margin:0 0 2px}
+h1{font-size:clamp(2.4rem,9vw,4rem);line-height:1.25;margin:.05em 0;color:var(--gold);text-shadow:0 2px 22px rgba(212,175,55,.45)}
+.tagline{font-size:clamp(1.25rem,5vw,1.8rem);margin:0;color:#fff7e0;font-weight:700}
+.sub{color:var(--muted);font-size:1.05rem;margin:8px auto 4px;max-width:620px}
+.wheel-wrap{position:relative;width:min(88vw,430px);margin:14px auto 6px}
+.wheel{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 34px rgba(0,0,0,.55))}
+.planet{position:absolute;z-index:3;text-align:center;color:var(--gold2);font-size:.82rem;line-height:1.3;pointer-events:none}
+.planet .orb{display:flex;align-items:center;justify-content:center;margin:0 auto 2px;border-radius:50%;
+ border:1.5px solid rgba(255,233,168,.85);box-shadow:0 0 18px rgba(212,175,55,.45),inset -6px -6px 12px rgba(0,0,0,.45);color:#fff7e0}
+.p-sun{top:64px;inset-inline-start:4%} .p-sun .orb{width:58px;height:58px;font-size:30px;background:radial-gradient(circle at 35% 32%,#ffe9a8,#e8a91c 55%,#9a5b08)}
+.p-moon{top:64px;inset-inline-end:4%} .p-moon .orb{width:52px;height:52px;font-size:28px;background:radial-gradient(circle at 35% 32%,#ffffff,#cfd8ee 55%,#7d8db3)}
+.p-saturn{bottom:118px;inset-inline-start:3%} .p-saturn .orb{width:46px;height:46px;font-size:24px;background:radial-gradient(circle at 35% 32%,#e6d3a3,#a8842f 60%,#5e4510)}
+.p-jupiter{bottom:118px;inset-inline-end:3%} .p-jupiter .orb{width:50px;height:50px;font-size:26px;background:radial-gradient(circle at 35% 32%,#f3e2c2,#c98d4b 55%,#7a4a1a)}
+.p-mars{top:46%;inset-inline-start:1.5%} .p-mars .orb{width:40px;height:40px;font-size:21px;background:radial-gradient(circle at 35% 32%,#ffb59a,#c0502e 60%,#6e2410)}
+.p-venus{top:46%;inset-inline-end:1.5%} .p-venus .orb{width:40px;height:40px;font-size:21px;background:radial-gradient(circle at 35% 32%,#ffe3ee,#d98cb3 60%,#8a4a6e)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:18px}
+.cta a{display:inline-block;min-width:min(78vw,250px);padding:14px 26px;border-radius:999px;font-size:1.2rem;font-weight:800;text-decoration:none}
+.cta .primary{background:linear-gradient(180deg,#f0cd5a,#c9a227);color:#241a02;box-shadow:0 6px 24px rgba(212,175,55,.4)}
+.cta .ghost{background:rgba(24,34,74,.75);color:var(--gold2);border:2px solid var(--gold)}
+.cta a:hover,.cta a:focus{filter:brightness(1.1)}
+.legend{color:var(--muted);font-size:.95rem;margin:14px 0 0}
+.legend b{font-weight:700} .lg-fire{color:#ff9a70} .lg-earth{color:#d8bc72} .lg-air{color:#ffe27a} .lg-water{color:#8fc3ee}
+main{max-width:760px;margin:0 auto;padding:34px 18px 48px;text-align:center}
+.cards{display:grid;gap:16px}
+a.card{display:block;background:var(--card);border:1px solid #2a3770;border-radius:16px;padding:22px 18px;color:var(--ink);text-decoration:none}
+a.card:hover,a.card:focus{border-color:var(--gold)}
+.card h2{margin:0 0 6px;font-size:1.35rem;color:var(--gold)}
+.card p{margin:0;color:var(--muted)}
+footer{margin-top:36px;color:var(--muted);font-size:.95rem}
+@media (max-width:560px){
+ .hero{padding-top:26px}
+ .p-sun,.p-moon{top:10px} .p-sun .orb{width:46px;height:46px;font-size:24px} .p-moon .orb{width:42px;height:42px;font-size:23px}
+ .p-saturn,.p-jupiter{bottom:285px} .p-mars,.p-venus{display:none}
+ .planet{font-size:.75rem}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="stars" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="813" cy="487" r="2.4" fill="#fff6d8" opacity="0.43"/>
+<circle cx="239" cy="215" r="2.4" fill="#fff6d8" opacity="0.54"/>
+<circle cx="178" cy="162" r="1.4" fill="#fff6d8" opacity="0.62"/>
+<circle cx="1162" cy="517" r="1.4" fill="#fff6d8" opacity="0.93"/>
+<circle cx="27" cy="383" r="1" fill="#fff6d8" opacity="0.95"/>
+<circle cx="137" cy="282" r="1" fill="#fff6d8" opacity="0.87"/>
+<circle cx="497" cy="62" r="1.8" fill="#fff6d8" opacity="0.84"/>
+<circle cx="475" cy="408" r="1.4" fill="#fff6d8" opacity="0.72"/>
+<circle cx="603" cy="98" r="1.8" fill="#fff6d8" opacity="0.50"/>
+<circle cx="654" cy="453" r="1" fill="#fff6d8" opacity="0.60"/>
+<circle cx="166" cy="388" r="1" fill="#fff6d8" opacity="0.71"/>
+<circle cx="550" cy="593" r="1.8" fill="#fff6d8" opacity="0.74"/>
+<circle cx="624" cy="511" r="1.8" fill="#fff6d8" opacity="0.59"/>
+<circle cx="1076" cy="537" r="1" fill="#fff6d8" opacity="0.51"/>
+<circle cx="31" cy="233" r="1" fill="#fff6d8" opacity="0.79"/>
+<circle cx="783" cy="580" r="1.8" fill="#fff6d8" opacity="0.53"/>
+<circle cx="484" cy="456" r="1.8" fill="#fff6d8" opacity="0.64"/>
+<circle cx="370" cy="475" r="1" fill="#fff6d8" opacity="0.49"/>
+<circle cx="825" cy="466" r="1" fill="#fff6d8" opacity="0.65"/>
+<circle cx="562" cy="280" r="1" fill="#fff6d8" opacity="0.46"/>
+<circle cx="779" cy="47" r="1" fill="#fff6d8" opacity="0.46"/>
+<circle cx="343" cy="290" r="1" fill="#fff6d8" opacity="0.48"/>
+<circle cx="564" cy="619" r="1" fill="#fff6d8" opacity="0.63"/>
+<circle cx="1135" cy="95" r="1.8" fill="#fff6d8" opacity="0.75"/>
+<circle cx="348" cy="395" r="1" fill="#fff6d8" opacity="0.72"/>
+<circle cx="707" cy="594" r="1" fill="#fff6d8" opacity="0.52"/>
+<circle cx="381" cy="15" r="1.4" fill="#fff6d8" opacity="0.77"/>
+<circle cx="253" cy="122" r="2.4" fill="#fff6d8" opacity="0.65"/>
+<circle cx="603" cy="612" r="2.4" fill="#fff6d8" opacity="0.87"/>
+<circle cx="675" cy="444" r="1.4" fill="#fff6d8" opacity="0.77"/>
+<circle cx="818" cy="177" r="2.4" fill="#fff6d8" opacity="0.72"/>
+<circle cx="991" cy="580" r="1" fill="#fff6d8" opacity="0.45"/>
+<circle cx="550" cy="577" r="2.4" fill="#fff6d8" opacity="0.73"/>
+<circle cx="121" cy="445" r="1.8" fill="#fff6d8" opacity="0.80"/>
+<circle cx="396" cy="116" r="1.4" fill="#fff6d8" opacity="0.98"/>
+<circle cx="114" cy="414" r="2.4" fill="#fff6d8" opacity="0.64"/>
+<circle cx="741" cy="540" r="1" fill="#fff6d8" opacity="0.56"/>
+<circle cx="440" cy="368" r="1.4" fill="#fff6d8" opacity="0.38"/>
+<circle cx="314" cy="55" r="1" fill="#fff6d8" opacity="0.60"/>
+<circle cx="1167" cy="103" r="2.4" fill="#fff6d8" opacity="0.42"/>
+<circle cx="716" cy="56" r="1" fill="#fff6d8" opacity="0.73"/>
+<circle cx="56" cy="423" r="2.4" fill="#fff6d8" opacity="0.56"/>
+<circle cx="650" cy="338" r="1" fill="#fff6d8" opacity="0.53"/>
+<circle cx="178" cy="179" r="2.4" fill="#fff6d8" opacity="0.90"/>
+<circle cx="154" cy="431" r="1.4" fill="#fff6d8" opacity="0.71"/>
+<circle cx="694" cy="219" r="1" fill="#fff6d8" opacity="0.79"/>
+<circle cx="310" cy="215" r="2.4" fill="#fff6d8" opacity="0.49"/>
+<circle cx="537" cy="189" r="2.4" fill="#fff6d8" opacity="0.90"/>
+<circle cx="526" cy="601" r="2.4" fill="#fff6d8" opacity="0.39"/>
+<circle cx="151" cy="323" r="1.8" fill="#fff6d8" opacity="0.58"/>
+<circle cx="1156" cy="31" r="1.8" fill="#fff6d8" opacity="0.37"/>
+<circle cx="270" cy="192" r="1" fill="#fff6d8" opacity="0.42"/>
+<circle cx="480" cy="393" r="2.4" fill="#fff6d8" opacity="0.50"/>
+<circle cx="549" cy="443" r="1.8" fill="#fff6d8" opacity="0.41"/>
+<circle cx="908" cy="272" r="1" fill="#fff6d8" opacity="0.73"/>
+<circle cx="1192" cy="1" r="1" fill="#fff6d8" opacity="0.90"/>
+<circle cx="1127" cy="168" r="1.8" fill="#fff6d8" opacity="0.46"/>
+<circle cx="625" cy="163" r="1.8" fill="#fff6d8" opacity="0.63"/>
+<circle cx="26" cy="59" r="1.8" fill="#fff6d8" opacity="0.88"/>
+<circle cx="323" cy="486" r="1.8" fill="#fff6d8" opacity="0.96"/>
+<circle cx="1184" cy="154" r="1" fill="#fff6d8" opacity="0.85"/>
+<circle cx="653" cy="189" r="1" fill="#fff6d8" opacity="0.40"/>
+<circle cx="801" cy="588" r="2.4" fill="#fff6d8" opacity="0.65"/>
+<circle cx="1162" cy="58" r="1.8" fill="#fff6d8" opacity="0.80"/>
+<circle cx="372" cy="610" r="1.4" fill="#fff6d8" opacity="0.96"/>
+<circle cx="143" cy="378" r="1" fill="#fff6d8" opacity="0.59"/>
+<circle cx="216" cy="397" r="1.8" fill="#fff6d8" opacity="0.58"/>
+<circle cx="860" cy="289" r="2.4" fill="#fff6d8" opacity="0.99"/>
+<circle cx="940" cy="129" r="2.4" fill="#fff6d8" opacity="0.46"/>
+<circle cx="906" cy="240" r="1" fill="#fff6d8" opacity="0.49"/>
+<circle cx="589" cy="44" r="1.8" fill="#fff6d8" opacity="0.50"/>
+<circle cx="719" cy="110" r="1" fill="#fff6d8" opacity="0.76"/>
+<circle cx="204" cy="331" r="1" fill="#fff6d8" opacity="0.51"/>
+<circle cx="197" cy="302" r="2.4" fill="#fff6d8" opacity="0.62"/>
+<circle cx="644" cy="612" r="2.4" fill="#fff6d8" opacity="0.63"/>
+<circle cx="731" cy="197" r="1" fill="#fff6d8" opacity="0.76"/>
+<circle cx="711" cy="120" r="1" fill="#fff6d8" opacity="0.89"/>
+<circle cx="50" cy="163" r="1.4" fill="#fff6d8" opacity="0.90"/>
+<circle cx="511" cy="116" r="2.4" fill="#fff6d8" opacity="0.39"/>
+<circle cx="756" cy="310" r="1" fill="#fff6d8" opacity="0.91"/>
+<circle cx="744" cy="418" r="2.4" fill="#fff6d8" opacity="0.52"/>
+<circle cx="1064" cy="416" r="1.4" fill="#fff6d8" opacity="0.94"/>
+<circle cx="540" cy="506" r="2.4" fill="#fff6d8" opacity="0.56"/>
+<circle cx="579" cy="523" r="2.4" fill="#fff6d8" opacity="0.97"/>
+<circle cx="1118" cy="92" r="1.8" fill="#fff6d8" opacity="0.74"/>
+<circle cx="284" cy="485" r="1" fill="#fff6d8" opacity="0.90"/>
+<circle cx="803" cy="297" r="1.4" fill="#fff6d8" opacity="0.76"/>
+<circle cx="618" cy="571" r="1.8" fill="#fff6d8" opacity="0.38"/>
+<circle cx="1172" cy="531" r="1.8" fill="#fff6d8" opacity="0.45"/>
+<circle cx="585" cy="272" r="1.4" fill="#fff6d8" opacity="0.43"/>
+<circle cx="339" cy="204" r="2.4" fill="#fff6d8" opacity="0.67"/>
+<circle cx="349" cy="382" r="1.8" fill="#fff6d8" opacity="0.96"/>
+<circle cx="803" cy="493" r="2.4" fill="#fff6d8" opacity="0.84"/>
+<circle cx="437" cy="616" r="1" fill="#fff6d8" opacity="0.85"/>
+<circle cx="803" cy="21" r="1.4" fill="#fff6d8" opacity="1.00"/>
+<circle cx="421" cy="450" r="1.8" fill="#fff6d8" opacity="0.77"/>
+<circle cx="638" cy="252" r="1.8" fill="#fff6d8" opacity="0.86"/>
+<circle cx="82" cy="470" r="2.4" fill="#fff6d8" opacity="0.58"/>
+<circle cx="436" cy="122" r="1" fill="#fff6d8" opacity="0.94"/>
+<circle cx="1151" cy="169" r="1.8" fill="#fff6d8" opacity="0.67"/>
+<circle cx="218" cy="219" r="2.4" fill="#fff6d8" opacity="0.68"/>
+<circle cx="510" cy="560" r="2.4" fill="#fff6d8" opacity="0.96"/>
+<circle cx="780" cy="274" r="1" fill="#fff6d8" opacity="0.56"/>
+<circle cx="41" cy="83" r="2.4" fill="#fff6d8" opacity="0.90"/>
+<circle cx="439" cy="341" r="1.8" fill="#fff6d8" opacity="0.97"/>
+<circle cx="989" cy="163" r="1.4" fill="#fff6d8" opacity="0.46"/>
+<circle cx="1037" cy="432" r="2.4" fill="#fff6d8" opacity="0.51"/>
+<circle cx="586" cy="411" r="1" fill="#fff6d8" opacity="0.96"/>
+<circle cx="899" cy="287" r="1" fill="#fff6d8" opacity="0.97"/>
+<circle cx="380" cy="173" r="2.4" fill="#fff6d8" opacity="0.55"/>
+<circle cx="445" cy="80" r="2.4" fill="#fff6d8" opacity="0.98"/>
+<circle cx="164" cy="420" r="2.4" fill="#fff6d8" opacity="0.42"/>
+<circle cx="531" cy="21" r="1.4" fill="#fff6d8" opacity="0.52"/>
+<circle cx="358" cy="546" r="1.4" fill="#fff6d8" opacity="0.78"/>
+<circle cx="664" cy="226" r="2.4" fill="#fff6d8" opacity="0.59"/>
+<circle cx="10" cy="418" r="1.4" fill="#fff6d8" opacity="0.87"/>
+<circle cx="527" cy="293" r="1" fill="#fff6d8" opacity="0.57"/>
+<circle cx="347" cy="320" r="1" fill="#fff6d8" opacity="0.59"/>
+<circle cx="431" cy="531" r="1" fill="#fff6d8" opacity="0.65"/>
+<circle cx="1035" cy="370" r="1" fill="#fff6d8" opacity="0.52"/>
+<circle cx="942" cy="588" r="1.8" fill="#fff6d8" opacity="0.79"/>
+<circle cx="863" cy="269" r="1" fill="#fff6d8" opacity="0.84"/>
+<circle cx="133" cy="71" r="1.4" fill="#fff6d8" opacity="0.85"/>
+<circle cx="185" cy="492" r="1" fill="#fff6d8" opacity="0.75"/>
+<circle cx="465" cy="507" r="1.8" fill="#fff6d8" opacity="0.54"/>
+<circle cx="913" cy="538" r="1" fill="#fff6d8" opacity="0.65"/>
+<circle cx="595" cy="611" r="1" fill="#fff6d8" opacity="0.70"/>
+<circle cx="134" cy="519" r="1" fill="#fff6d8" opacity="0.90"/>
+<circle cx="1195" cy="475" r="1.8" fill="#fff6d8" opacity="0.69"/>
+<circle cx="54" cy="422" r="1" fill="#fff6d8" opacity="0.98"/>
+<path d="M140,76 L143.08,86.92 L154,90 L143.08,93.08 L140,104 L136.92,93.08 L126,90 L136.92,86.92 Z" fill="#ffe9a8" opacity=".9"/>
+<path d="M1010,95 L1013.3,106.7 L1025,110 L1013.3,113.3 L1010,125 L1006.7,113.3 L995,110 L1006.7,106.7 Z" fill="#ffe9a8" opacity=".9"/>
+<path d="M920,458 L922.64,467.36 L932,470 L922.64,472.64 L920,482 L917.36,472.64 L908,470 L917.36,467.36 Z" fill="#ffe9a8" opacity=".9"/>
+<path d="M210,488 L212.64,497.36 L222,500 L212.64,502.64 L210,512 L207.36,502.64 L198,500 L207.36,497.36 Z" fill="#ffe9a8" opacity=".9"/>
+<path d="M395,32 L397.2,39.8 L405,42 L397.2,44.2 L395,52 L392.8,44.2 L385,42 L392.8,39.8 Z" fill="#ffe9a8" opacity=".9"/>
+<path d="M815,32 L817.2,39.8 L825,42 L817.2,44.2 L815,52 L812.8,44.2 L805,42 L812.8,39.8 Z" fill="#ffe9a8" opacity=".9"/>
+</svg>
+<div class="planet p-sun" aria-hidden="true"><span class="orb">☉</span>الشمس</div>
+<div class="planet p-moon" aria-hidden="true"><span class="orb">☽</span>القمر</div>
+<div class="planet p-mars" aria-hidden="true"><span class="orb">♂</span>المريخ</div>
+<div class="planet p-venus" aria-hidden="true"><span class="orb">♀</span>الزهرة</div>
+<div class="planet p-saturn" aria-hidden="true"><span class="orb">♄</span>زحل</div>
+<div class="planet p-jupiter" aria-hidden="true"><span class="orb">♃</span>المشتري</div>
+<div class="hero-inner">
+<p class="kicker">✦ بمنهج الحكماء القدماء ✦</p>
+<h1>محمد عزالدين</h1>
+<p class="tagline">التنجيم التقليدي العربي الإسلامي</p>
+<p class="sub">أساسيات وقراءة خرائط: البروج والكرامات والبيوت والاتصالات والفرقة والأسهم ومنازل القمر</p>
+<div class="wheel-wrap">
+<svg class="wheel" viewBox="0 0 560 560" role="img" aria-label="دائرة البروج الاثني عشر ملوّنة بالعناصر: الحمل والثور والجوزاء والسرطان والأسد والعذراء والميزان والعقرب والقوس والجدي والدلو والحوت، وفي وسطها الشمس والقمر">
+<circle cx="280" cy="280" r="272" fill="#0a1128" stroke="#d4af37" stroke-width="3"/>
+<path d="M210.6,21.1 A268,268 0 0 1 349.4,21.1 L320.9,127.4 A158,158 0 0 0 239.1,127.4 Z" fill="#b54426" stroke="#d4af37" stroke-width="1.6"/>
+<text x="280.0" y="67.0" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="700" fill="#fff7e0">الحمل</text>
+<line x1="233.8" y1="18.0" x2="235.9" y2="29.9" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="280.0" y1="14.0" x2="280.0" y2="26.0" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="326.2" y1="18.0" x2="324.1" y2="29.9" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<path d="M349.4,21.1 A268,268 0 0 1 469.5,90.5 L391.7,168.3 A158,158 0 0 0 320.9,127.4 Z" fill="#7d6428" stroke="#d4af37" stroke-width="1.6"/>
+<text x="386.5" y="95.5" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="700" fill="#fff7e0">الثور</text>
+<line x1="371.0" y1="30.0" x2="366.9" y2="41.3" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="413.0" y1="49.6" x2="407.0" y2="60.0" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="451.0" y1="76.2" x2="443.3" y2="85.4" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<path d="M469.5,90.5 A268,268 0 0 1 538.9,210.6 L432.6,239.1 A158,158 0 0 0 391.7,168.3 Z" fill="#c19a1f" stroke="#d4af37" stroke-width="1.6"/>
+<text x="464.5" y="173.5" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="700" fill="#1a1405">الجوزاء</text>
+<line x1="483.8" y1="109.0" x2="474.6" y2="116.7" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="510.4" y1="147.0" x2="500.0" y2="153.0" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="530.0" y1="189.0" x2="518.7" y2="193.1" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<path d="M538.9,210.6 A268,268 0 0 1 538.9,349.4 L432.6,320.9 A158,158 0 0 0 432.6,239.1 Z" fill="#1f5c8b" stroke="#d4af37" stroke-width="1.6"/>
+<text x="493.0" y="280.0" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="700" fill="#fff7e0">السرطان</text>
+<line x1="542.0" y1="233.8" x2="530.1" y2="235.9" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="546.0" y1="280.0" x2="534.0" y2="280.0" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="542.0" y1="326.2" x2="530.1" y2="324.1" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<path d="M538.9,349.4 A268,268 0 0 1 469.5,469.5 L391.7,391.7 A158,158 0 0 0 432.6,320.9 Z" fill="#b54426" stroke="#d4af37" stroke-width="1.6"/>
+<text x="464.5" y="386.5" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="700" fill="#fff7e0">الأسد</text>
+<line x1="530.0" y1="371.0" x2="518.7" y2="366.9" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="510.4" y1="413.0" x2="500.0" y2="407.0" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="483.8" y1="451.0" x2="474.6" y2="443.3" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<path d="M469.5,469.5 A268,268 0 0 1 349.4,538.9 L320.9,432.6 A158,158 0 0 0 391.7,391.7 Z" fill="#7d6428" stroke="#d4af37" stroke-width="1.6"/>
+<text x="386.5" y="464.5" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="700" fill="#fff7e0">العذراء</text>
+<line x1="451.0" y1="483.8" x2="443.3" y2="474.6" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="413.0" y1="510.4" x2="407.0" y2="500.0" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="371.0" y1="530.0" x2="366.9" y2="518.7" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<path d="M349.4,538.9 A268,268 0 0 1 210.6,538.9 L239.1,432.6 A158,158 0 0 0 320.9,432.6 Z" fill="#c19a1f" stroke="#d4af37" stroke-width="1.6"/>
+<text x="280.0" y="493.0" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="700" fill="#1a1405">الميزان</text>
+<line x1="326.2" y1="542.0" x2="324.1" y2="530.1" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="280.0" y1="546.0" x2="280.0" y2="534.0" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="233.8" y1="542.0" x2="235.9" y2="530.1" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<path d="M210.6,538.9 A268,268 0 0 1 90.5,469.5 L168.3,391.7 A158,158 0 0 0 239.1,432.6 Z" fill="#1f5c8b" stroke="#d4af37" stroke-width="1.6"/>
+<text x="173.5" y="464.5" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="700" fill="#fff7e0">العقرب</text>
+<line x1="189.0" y1="530.0" x2="193.1" y2="518.7" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="147.0" y1="510.4" x2="153.0" y2="500.0" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="109.0" y1="483.8" x2="116.7" y2="474.6" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<path d="M90.5,469.5 A268,268 0 0 1 21.1,349.4 L127.4,320.9 A158,158 0 0 0 168.3,391.7 Z" fill="#b54426" stroke="#d4af37" stroke-width="1.6"/>
+<text x="95.5" y="386.5" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="700" fill="#fff7e0">القوس</text>
+<line x1="76.2" y1="451.0" x2="85.4" y2="443.3" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="49.6" y1="413.0" x2="60.0" y2="407.0" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="30.0" y1="371.0" x2="41.3" y2="366.9" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<path d="M21.1,349.4 A268,268 0 0 1 21.1,210.6 L127.4,239.1 A158,158 0 0 0 127.4,320.9 Z" fill="#7d6428" stroke="#d4af37" stroke-width="1.6"/>
+<text x="67.0" y="280.0" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="700" fill="#fff7e0">الجدي</text>
+<line x1="18.0" y1="326.2" x2="29.9" y2="324.1" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="14.0" y1="280.0" x2="26.0" y2="280.0" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="18.0" y1="233.8" x2="29.9" y2="235.9" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<path d="M21.1,210.6 A268,268 0 0 1 90.5,90.5 L168.3,168.3 A158,158 0 0 0 127.4,239.1 Z" fill="#c19a1f" stroke="#d4af37" stroke-width="1.6"/>
+<text x="95.5" y="173.5" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="700" fill="#1a1405">الدلو</text>
+<line x1="30.0" y1="189.0" x2="41.3" y2="193.1" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="49.6" y1="147.0" x2="60.0" y2="153.0" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="76.2" y1="109.0" x2="85.4" y2="116.7" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<path d="M90.5,90.5 A268,268 0 0 1 210.6,21.1 L239.1,127.4 A158,158 0 0 0 168.3,168.3 Z" fill="#1f5c8b" stroke="#d4af37" stroke-width="1.6"/>
+<text x="173.5" y="95.5" text-anchor="middle" dominant-baseline="middle" font-size="21" font-weight="700" fill="#fff7e0">الحوت</text>
+<line x1="109.0" y1="76.2" x2="116.7" y2="85.4" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="147.0" y1="49.6" x2="153.0" y2="60.0" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<line x1="189.0" y1="30.0" x2="193.1" y2="41.3" stroke="#ffe9a8" stroke-width="1.4" opacity=".7"/>
+<circle cx="280" cy="280" r="150" fill="#0a1128" stroke="#d4af37" stroke-width="2.5"/>
+<circle cx="280" cy="280" r="138" fill="none" stroke="rgba(212,175,55,.4)" stroke-width="1.5"/>
+<g aria-hidden="true">
+<circle cx="232" cy="262" r="42" fill="url(#sung)"/>
+<path d="M338,218 a52,52 0 1,0 26,86 a42,42 0 1,1 -26,-86 Z" fill="#e9eefb"/>
+<text x="280" y="368" text-anchor="middle" font-size="24" font-weight="700" fill="#ffe9a8">ميزان السماء</text>
+</g>
+<defs>
+<radialGradient id="sung" cx="38%" cy="34%" r="75%">
+<stop offset="0%" stop-color="#fff3c4"/><stop offset="55%" stop-color="#e8a91c"/><stop offset="100%" stop-color="#9a5b08"/>
+</radialGradient>
+</defs>
+</svg>
+</div>
+<div class="cta">
+<a class="primary" href="app/">☽ افتح تطبيق ميزان السماء</a>
+<a class="ghost" href="blog/">✦ اقرأ المقالات والشروحات</a>
+</div>
+<p class="legend">دائرة البروج ملوّنة بالعناصر: <b class="lg-fire">النار</b> · <b class="lg-earth">الأرض</b> · <b class="lg-air">الهواء</b> · <b class="lg-water">الماء</b></p>
+</div>
+</header>
+<main>
+<div class="cards">
+<a class="card" href="app/">
+<h2>ميزان السماء</h2>
+<p>تطبيق مجاني: مواضع الشمس والقمر، منزلة القمر، الساعات الكوكبية، التقويم القمري، وسهما السعادة والروح.</p>
+</a>
+<a class="card" href="blog/">
+<h2>المقالات والشروحات</h2>
+<p>شروحات مجانية طويلة في أساسيات التنجيم التقليدي ومنازل القمر وقراءة الخرائط.</p>
+</a>
+</div>
+<footer>إعداد / محمد عزالدين</footer>
+</main>
+</body>
+</html>

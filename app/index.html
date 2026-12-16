@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>ميزان السماء | التنجيم التقليدي</title>
+<style>
+  :root{
+    --bg:#060f26; --bg2:#0a1838; --panel:#0d1f45; --panel2:#10254f;
+    --ink:#f4ecd4; --muted:#bcc7de; --faint:#8fa0c2;
+    --gold:#d9b45b; --gold2:#f0d48a; --line:rgba(217,180,91,.34);
+    --fire:#c2543a; --earth:#8a7a3c; --air:#c9a227; --water:#2f6da3;
+    --good:#7fc98a; --warn:#e8b45a; --bad:#e88a7a;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 8%, rgba(255,255,255,.75) 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 4%, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 34% 16%, rgba(240,212,138,.7) 50%, transparent 51%),
+      radial-gradient(1px 1px at 62% 22%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 90% 30%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1px 1px at 5% 42%, rgba(255,255,255,.45) 50%, transparent 51%),
+      radial-gradient(1200px 600px at 50% -10%, #16305f 0%, transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+    background-attachment:fixed;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    line-height:1.75;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:18px 14px 56px}
+  header.hero{text-align:center;padding:22px 8px 6px}
+  .hero .rule{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold)}
+  .hero .rule::before,.hero .rule::after{content:"";height:1px;width:min(120px,26vw);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  h1{margin:6px 0 2px;font-size:clamp(2rem,6vw,3.2rem);color:var(--gold2);letter-spacing:.5px;line-height:1.3}
+  .hero .sub{margin:0;font-size:clamp(1rem,3vw,1.25rem);color:var(--ink)}
+  .hero .credit{margin:4px 0 0;color:var(--muted)}
+  .hero .credit b{color:var(--gold2)}
+  nav.chips{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+    padding:10px 6px;margin:14px -6px 4px;background:rgba(6,15,38,.88);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav.chips a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;min-height:38px;display:inline-flex;align-items:center;font-size:.95rem;background:rgba(16,37,79,.65)}
+  nav.chips a:hover,nav.chips a:focus-visible{border-color:var(--gold);color:var(--gold2)}
+  section.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 18px;margin:18px 0;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  section.card>h2{margin:0 0 4px;color:var(--gold2);font-size:1.45rem;line-height:1.4}
+  section.card>.lead{margin:0 0 14px;color:var(--muted)}
+  h3{color:var(--gold2);margin:18px 0 8px;font-size:1.12rem}
+  p{margin:8px 0}
+  .muted{color:var(--muted)} .small{font-size:.9rem}
+  .num{direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
+  .grid{display:grid;gap:14px}
+  .grid.two{grid-template-columns:1fr 1fr}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  .grid.four{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:760px){.grid.two,.grid.three,.grid.four{grid-template-columns:1fr 1fr}}
+  @media(max-width:460px){.grid.two,.grid.three,.grid.four{grid-template-columns:1fr}}
+  label{display:block;font-weight:700;color:var(--ink)}
+  label .hint{display:block;font-weight:400;color:var(--faint);font-size:.86rem;line-height:1.6;margin-top:2px}
+  input,select{width:100%;margin-top:6px;min-height:44px;border-radius:10px;border:1px solid var(--line);
+    background:#081633;color:var(--ink);padding:9px 11px;font:inherit;font-size:1rem}
+  input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  input[type="date"],input[type="time"],input[type="month"]{direction:ltr;text-align:center}
+  button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:1px solid var(--gold);
+    background:linear-gradient(180deg,#2a3f6e,#16294f);color:var(--gold2);padding:8px 18px;font-weight:700}
+  button:hover{background:linear-gradient(180deg,#344c82,#1b3260)}
+  button.ghost{border-color:var(--line);color:var(--ink);background:rgba(16,37,79,.6)}
+  .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:700;cursor:pointer;padding:8px 0}
+  .check input{width:22px;height:22px;min-height:22px;margin:4px 0 0;accent-color:var(--gold);flex:none}
+  .check .hint{display:block;font-weight:400;color:var(--faint);font-size:.86rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .stat{background:rgba(8,22,51,.72);border:1px solid rgba(217,180,91,.22);border-radius:14px;padding:12px 14px}
+  .stat .k{color:var(--faint);font-size:.88rem}
+  .stat .v{font-size:1.22rem;font-weight:800;color:var(--gold2);line-height:1.5}
+  .stat .d{color:var(--muted);font-size:.88rem;line-height:1.6}
+  .bigline{font-size:1.15rem;background:rgba(8,22,51,.72);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+  .note{border:1px solid rgba(232,180,90,.5);background:rgba(90,64,10,.22);border-radius:14px;padding:12px 16px;margin:14px 0}
+  .note b{color:var(--warn)}
+  .err{display:none;border:1px solid var(--bad);color:#ffd9d2;background:rgba(110,30,20,.35);
+    border-radius:14px;padding:12px 16px;margin:12px 0}
+  .err.show{display:block}
+  .hero-grid{display:grid;grid-template-columns:minmax(280px,460px) 1fr;gap:20px;align-items:center}
+  @media(max-width:840px){.hero-grid{grid-template-columns:1fr}}
+  .wheelbox{text-align:center}
+  .wheelbox svg{max-width:min(92vw,460px);height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;color:var(--muted);font-size:.9rem;margin-top:6px}
+  .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:5px;border:1px solid rgba(255,255,255,.35)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.98rem}
+  th,td{border-bottom:1px solid rgba(217,180,91,.18);padding:8px 8px;text-align:right;vertical-align:top}
+  th{color:var(--gold2)}
+  tr.now td{background:rgba(217,180,91,.16);font-weight:800}
+  tr.now td:first-child{box-shadow:inset -3px 0 0 var(--gold)}
+  .glyph{font-size:1.15em;color:var(--gold2)}
+  .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.hours-grid{grid-template-columns:1fr}}
+  .cal-head{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between}
+  .cal-head label{min-width:200px;flex:1}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+  .cal .dow{text-align:center;color:var(--gold2);font-weight:800;font-size:.88rem;padding:4px 0}
+  .cal .blank{border:1px dashed rgba(217,180,91,.14);border-radius:12px;min-height:86px}
+  button.day{border-radius:12px;border:1px solid rgba(217,180,91,.25);background:rgba(8,22,51,.72);
+    color:var(--ink);padding:6px 4px;min-height:86px;font-weight:400;text-align:center;line-height:1.45}
+  button.day:hover{border-color:var(--gold)}
+  button.day.sel{border-color:var(--gold);background:rgba(217,180,91,.18);box-shadow:inset 0 0 0 1px var(--gold)}
+  button.day .dn{font-weight:800;color:var(--gold2);font-size:1rem}
+  button.day .mi{display:block;margin:2px auto}
+  button.day .dm{display:block;font-size:.72rem;color:var(--muted)}
+  button.day .dp{display:block;font-size:.72rem;color:var(--faint)}
+  @media(max-width:560px){
+    table{font-size:.86rem} th,td{padding:7px 4px}
+    .cal{gap:4px} button.day{min-height:78px;padding:5px 2px}
+    button.day .dm{font-size:.64rem} button.day .dp{display:none}
+    .cal .dow{font-size:.78rem}
+  }
+  .formula{background:rgba(8,22,51,.72);border:1px solid rgba(217,180,91,.22);border-radius:14px;padding:12px 16px;margin:10px 0}
+  .formula .f{color:var(--gold2);font-weight:800}
+  ul.tight{margin:6px 0;padding-inline-start:22px}
+  ul.tight li{margin:4px 0}
+  footer{text-align:center;color:var(--muted);padding:10px 8px 0}
+  footer b{color:var(--gold2)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="rule" aria-hidden="true"><span class="glyph">☽</span></div>
+    <h1>ميزان السماء</h1>
+    <p class="sub">التنجيم التقليدي — القمر ومنازله، والساعات الكوكبية، والأسهم</p>
+    <p class="credit">إعداد / <b>محمد عزالدين</b></p>
+  </header>
+
+  <nav class="chips" aria-label="أقسام التطبيق">
+    <a href="#moment">اللحظة والمكان</a>
+    <a href="#moon">الشمس والقمر والمنزلة</a>
+    <a href="#hours">الساعات الكوكبية</a>
+    <a href="#calendar">التقويم القمري</a>
+    <a href="#crisis">أيام البحران</a>
+    <a href="#lots">سهما السعادة والروح</a>
+    <a href="#method">المنهج وحدود الدقة</a>
+  </nav>
+
+  <!-- ===== اللحظة والمكان ===== -->
+  <section class="card" id="moment" aria-labelledby="moment-h">
+    <h2 id="moment-h">اللحظة والمكان</h2>
+    <p class="lead">كل الحسابات في الصفحة مبنية على هذه اللحظة. غيّر أي حقل وستتحدث النتائج فورًا. الافتراضي: الآن في القاهرة.</p>
+    <div class="err" id="err" role="alert"></div>
+    <div class="grid three">
+      <label>التاريخ
+        <input type="date" id="in-date">
+        <span class="hint">اليوم الذي تريد حسابه، ميلاديًا. جرّب تاريخ ميلاد أو لحظة سؤال.</span>
+      </label>
+      <label>الوقت المحلي
+        <input type="time" id="in-time" step="60">
+        <span class="hint">ساعة المكان نفسه، لا بتوقيت غرينتش. القمر يتحرك نحو نصف درجة في الساعة، فالدقة هنا مهمة.</span>
+      </label>
+      <label>فرق التوقيت عن UTC (بالساعات)
+        <input type="number" id="in-tz" step="0.25" min="-12" max="14" value="2">
+        <span class="hint">القاهرة شتاءً <span class="num">+2</span> وصيفًا <span class="num">+3</span> بالتوقيت الصيفي. عدّله إن كان تاريخك في الصيف أو في بلد آخر.</span>
+      </label>
+      <label>اسم المكان
+        <input type="text" id="in-place" value="القاهرة">
+        <span class="hint">اسم توضيحي فقط يظهر في النتائج، ولا يدخل في الحساب.</span>
+      </label>
+      <label>خط العرض
+        <input type="number" id="in-lat" step="0.0001" min="-90" max="90" value="30.0444">
+        <span class="hint">شمال خط الاستواء موجب وجنوبه سالب. يؤثر في الشروق والغروب والساعات الكوكبية فقط.</span>
+      </label>
+      <label>خط الطول
+        <input type="number" id="in-lon" step="0.0001" min="-180" max="180" value="31.2357">
+        <span class="hint">شرق غرينتش موجب وغربه سالب. يؤثر في الشروق والغروب، ولا يغيّر طول الشمس والقمر في اللحظة نفسها.</span>
+      </label>
+    </div>
+    <div class="btnrow">
+      <button type="button" id="btn-now">الآن في القاهرة</button>
+      <button type="button" class="ghost" id="btn-diana">مثال الاختبار: قمر ديانا ١ يوليو ١٩٦١</button>
+    </div>
+    <p class="small muted">مثال ديانا مضبوط على ١٩:٤٥ بتوقيت بريطانيا الصيفي (UTC+1) في ساندرينغهام. النتيجة المتوقعة: القمر في الدلو نحو ٢٥°، في منزلة <b>الفرغ المقدم</b> — وهو اختبارنا المعلن لصحة الحساب.</p>
+  </section>
+
+  <!-- ===== الشمس والقمر ===== -->
+  <section class="card" id="moon" aria-labelledby="moon-h">
+    <h2 id="moon-h">الشمس والقمر والمنزلة</h2>
+    <p class="lead" id="moment-line">—</p>
+    <div class="hero-grid">
+      <div class="wheelbox">
+        <div id="wheel" role="img" aria-label="دائرة البروج الملونة وعليها موضعا الشمس والقمر ومنزلة القمر"></div>
+        <div class="legend">
+          <span><span class="sw" style="background:var(--fire)"></span>نارية</span>
+          <span><span class="sw" style="background:var(--earth)"></span>ترابية</span>
+          <span><span class="sw" style="background:var(--air)"></span>هوائية</span>
+          <span><span class="sw" style="background:var(--water)"></span>مائية</span>
+          <span>القوس الذهبي الخارجي: منزلة القمر الحالية</span>
+        </div>
+        <p class="small muted">الدائرة استوائية: صفر الحمل على اليسار، والبروج تتوالى عكس اتجاه عقارب الساعة كما في الخريطة. <span class="glyph">☉</span> الشمس و<span class="glyph">☽</span> القمر، وفي الوسط طور القمر كما يُرى من نصف الكرة الشمالي.</p>
+      </div>
+      <div>
+        <div class="stats" id="sunmoon-stats"></div>
+        <div class="bigline" id="mansion-line">—</div>
+        <div class="stats" id="phase-stats"></div>
+        <p class="small muted">الطول المطلق يُعدّ من أول الحمل (٠°) إلى آخر الحوت (٣٦٠°)، وهو الرقم الذي تُبنى عليه المنزلة والأسهم. الاستطالة هي بُعد القمر عن الشمس شرقًا، وبها يُعرف الطور: صفر محاق، و٩٠° تربيع أول، و١٨٠° بدر، و٢٧٠° تربيع أخير.</p>
+      </div>
+    </div>
+    <div class="note">
+      <p style="margin:0"><b>تنبيه المنهج:</b> المنازل هنا على <b>القسمة المتساوية الاستوائية</b>: الدائرة ٣٦٠° مقسومة على ٢٨ منزلة متساوية، عرض كل واحدة ١٢°٥١′٢٦″، تبدأ من أول الحمل. ليست هذه مجموعات نجوم العرب غير المتساوية عند ابن قتيبة، والحساب النجمي (السيديريالي) يعطي منزلة مختلفة لأنه يطرح الأيانامشا. فلا تخلط بين الأنظمة.</p>
+    </div>
+  </section>
+
+  <!-- ===== الساعات الكوكبية ===== -->
+  <section class="card" id="hours" aria-labelledby="hours-h">
+    <h2 id="hours-h">الساعات الكوكبية</h2>
+    <p class="lead">يُقسّم النهار من الشروق إلى الغروب اثنتي عشرة ساعة كوكبية، والليل من الغروب إلى شروق الغد اثنتي عشرة أخرى، فالساعة الكوكبية أطول من ستين دقيقة صيفًا وأقصر شتاءً. أول ساعة نهارية لربّ اليوم، ثم تتوالى الكواكب بالترتيب الكلداني: زحل، المشتري، المريخ، الشمس، الزهرة، عطارد، القمر، ثم تعود.</p>
+    <div class="stats" id="sun-stats"></div>
+    <div class="bigline" id="hour-now">—</div>
+    <label class="check">
+      <input type="checkbox" id="in-manual-sun">
+      <span>إدخال الشروق والغروب يدويًا
+        <span class="hint">فعّله إذا عندك شروق وغروب أدق من تقويم موثوق، أو في خطوط عرض لا تشرق فيها الشمس أو لا تغرب. تُستعمل القيمتان نفسها لليوم المجاور تقريبًا.</span>
+      </span>
+    </label>
+    <div class="grid two">
+      <label>الشروق اليدوي
+        <input type="time" id="in-sunrise-manual" value="06:45" disabled>
+        <span class="hint">بتوقيت المكان نفسه، وهو بداية الساعة الكوكبية الأولى.</span>
+      </label>
+      <label>الغروب اليدوي
+        <input type="time" id="in-sunset-manual" value="17:00" disabled>
+        <span class="hint">نهاية الساعة النهارية الثانية عشرة وبداية أول ساعة ليلية.</span>
+      </label>
+    </div>
+    <div class="hours-grid">
+      <div>
+        <h3 id="day-hours-h">ساعات النهار</h3>
+        <table aria-labelledby="day-hours-h"><thead><tr><th>الساعة</th><th>الكوكب</th><th>من</th><th>إلى</th></tr></thead>
+        <tbody id="day-hours"></tbody></table>
+      </div>
+      <div>
+        <h3 id="night-hours-h">ساعات الليل</h3>
+        <table aria-labelledby="night-hours-h"><thead><tr><th>الساعة</th><th>الكوكب</th><th>من</th><th>إلى</th></tr></thead>
+        <tbody id="night-hours"></tbody></table>
+      </div>
+    </div>
+    <p class="small muted">اليوم الكوكبي يبدأ بالشروق لا بمنتصف الليل: فلحظة قبل شروق الثلاثاء تنتمي لليل الاثنين وربّه القمر. الجدول المعروض هو دورة الشروق التي تنتمي إليها لحظتك، والساعة الحالية مظللة بالذهبي.</p>
+  </section>
+
+  <!-- ===== التقويم القمري ===== -->
+  <section class="card" id="calendar" aria-labelledby="cal-h">
+    <h2 id="cal-h">التقويم القمري الشهري</h2>
+    <p class="lead">كل يوم في الشهر الميلادي بصورة قمره وإضاءته ومنزلته وبرجه، محسوبًا عند ظهر اليوم (١٢:٠٠) بتوقيت المكان المختار أعلاه. المنزلة قد تتغير أثناء اليوم نفسه، فهذا مسح سريع لا لحظة دقيقة. اضغط أي يوم فينتقل التطبيق إليه.</p>
+    <div class="cal-head">
+      <label>الشهر
+        <input type="month" id="in-month">
+        <span class="hint">الشهر الميلادي المعروض في الشبكة.</span>
+      </label>
+      <div class="btnrow" style="margin:0">
+        <button type="button" class="ghost" id="cal-prev">الشهر السابق</button>
+        <button type="button" class="ghost" id="cal-next">الشهر التالي</button>
+      </div>
+    </div>
+    <div class="cal" id="cal-grid" role="group" aria-label="أيام الشهر وأطوار القمر"></div>
+    <p class="small muted">الرقم تحت صورة القمر هو نسبة الإضاءة، وتحته اسم المنزلة عند الظهر. اليوم المظلل بإطار ذهبي هو تاريخ اللحظة المختارة في الأعلى.</p>
+  </section>
+
+  <!-- ===== البحران ===== -->
+  <section class="card" id="crisis" aria-labelledby="crisis-h">
+    <h2 id="crisis-h">مواضع أيام البحران الستة</h2>
+    <p class="lead">من طول القمر وقت بدء المرض عند أبي معشر في <b>المدخل الكبير</b>: بلوغ القمر التسديس والتربيع والمقابلة يمنة ويسرة، ثم عودته إلى موضعه. أدخل موضع القمر الذي تريد البدء منه، أو اجلبه من اللحظة المختارة في الأعلى.</p>
+    <div class="grid four">
+      <label>برج القمر عند البدء
+        <select id="cr-sign"></select>
+        <span class="hint">برج القمر في لحظة بدء المرض أو الحدث.</span>
+      </label>
+      <label>الدرجة (٠–٢٩)
+        <input type="number" id="cr-deg" min="0" max="29" step="1" value="25">
+        <span class="hint">درجة القمر داخل برجه، دون الدقائق.</span>
+      </label>
+      <label>الدقيقة (٠–٥٩)
+        <input type="number" id="cr-min" min="0" max="59" step="1" value="2">
+        <span class="hint">دقائق الدرجة، فالقمر سريع والدقيقة تفرق في التوقيت.</span>
+      </label>
+      <label>سرعة القمر (درجة/يوم)
+        <input type="number" id="cr-speed" min="5" max="20" step="0.01" value="13.20">
+        <span class="hint">تُملأ تلقائيًا من لحظتك المختارة عند الضغط على الزر، وتتغير بين نحو ١١ و١٥.</span>
+      </label>
+    </div>
+    <div class="btnrow">
+      <button type="button" id="cr-from-moment">اجلب قمر اللحظة المختارة وسرعته</button>
+      <button type="button" class="ghost" id="cr-diana">مثال: قمر ديانا في الدلو ٢٥°٠٢′</button>
+    </div>
+    <p class="small muted">أزمنة البلوغ محسوبة من لحظة البدء المختارة في الأعلى، بافتراض ثبات السرعة المدخلة، فهي تقريبية وتزداد خطأً كلما ابتعد الموضع. وبالمنازل: التربيع بعد سبع منازل تقريبًا، والمقابلة بعد أربع عشرة، والدورة الكاملة ثمانٍ وعشرون.</p>
+    <table aria-label="مواضع أيام البحران الستة">
+      <thead><tr><th>الموضع</th><th>الزيادة</th><th>طول القمر عنده</th><th>منزلته</th><th>البلوغ التقريبي</th></tr></thead>
+      <tbody id="crisis-body"></tbody>
+    </table>
+    <div class="note"><p style="margin:0"><b>تنبيه:</b> هذا عرض تاريخي لطريقة أبي معشر في «الأيام المعلومة» وحساب البحران، لا إرشاد طبي حديث، فلا يُبنى عليه قرار علاجي.</p></div>
+  </section>
+
+  <!-- ===== الأسهم ===== -->
+  <section class="card" id="lots" aria-labelledby="lots-h">
+    <h2 id="lots-h">سهما السعادة والروح</h2>
+    <p class="lead">أدخل الطالع والشمس والقمر من خريطة محسوبة ببرنامج فلكي، فيحدد التطبيق الفرقة من موضع الشمس والأفق، ثم يحسب السهمين بالدرجات المطلقة ويعرض خطوات الحساب كاملة لتتحقق بنفسك.</p>
+    <div class="grid three">
+      <fieldset style="border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0">
+        <legend style="color:var(--gold2);font-weight:800;padding:0 6px">الطالع</legend>
+        <label>البرج<select id="lot-asc-sign"></select>
+          <span class="hint">برج الدرجة الطالعة على الأفق الشرقي.</span></label>
+        <div class="grid two" style="margin-top:8px">
+          <label>الدرجة<input type="number" id="lot-asc-deg" min="0" max="29" step="1" value="10">
+            <span class="hint">٠ إلى ٢٩.</span></label>
+          <label>الدقيقة<input type="number" id="lot-asc-min" min="0" max="59" step="1" value="0">
+            <span class="hint">٠ إلى ٥٩.</span></label>
+        </div>
+      </fieldset>
+      <fieldset style="border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0">
+        <legend style="color:var(--gold2);font-weight:800;padding:0 6px">الشمس ☉</legend>
+        <label>البرج<select id="lot-sun-sign"></select>
+          <span class="hint">برج الشمس في الخريطة نفسها.</span></label>
+        <div class="grid two" style="margin-top:8px">
+          <label>الدرجة<input type="number" id="lot-sun-deg" min="0" max="29" step="1" value="15">
+            <span class="hint">٠ إلى ٢٩.</span></label>
+          <label>الدقيقة<input type="number" id="lot-sun-min" min="0" max="59" step="1" value="0">
+            <span class="hint">٠ إلى ٥٩.</span></label>
+        </div>
+      </fieldset>
+      <fieldset style="border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0">
+        <legend style="color:var(--gold2);font-weight:800;padding:0 6px">القمر ☽</legend>
+        <label>البرج<select id="lot-moon-sign"></select>
+          <span class="hint">برج القمر في الخريطة نفسها.</span></label>
+        <div class="grid two" style="margin-top:8px">
+          <label>الدرجة<input type="number" id="lot-moon-deg" min="0" max="29" step="1" value="20">
+            <span class="hint">٠ إلى ٢٩.</span></label>
+          <label>الدقيقة<input type="number" id="lot-moon-min" min="0" max="59" step="1" value="0">
+            <span class="hint">٠ إلى ٥٩.</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="btnrow">
+      <button type="button" id="lot-from-moment">اجلب الشمس والقمر من اللحظة المختارة</button>
+    </div>
+    <p class="small muted">الزر يملأ الشمس والقمر من حساب الأعلى، ويبقى الطالع عليك من خريطتك. المثال الافتراضي تعليمي بأرقام مستديرة: طالع الحمل ١٠° وشمس الجدي ١٥° وقمر الثور ٢٠°.</p>
+    <div class="bigline" id="sect-line">—</div>
+    <div class="stats" id="lot-stats"></div>
+    <div id="lot-steps"></div>
+    <p class="small muted">بيت السهم معدود بالبروج الكاملة من برج الطالع. والسهم نقطة حسابية لا جرم له، وحاكمه هو ربّ البرج الذي وقع فيه بالبيوت التقليدية السبعة. إن كان وقت الولادة غير مؤكد فالطالع والسهم تقريبيان معًا.</p>
+  </section>
+
+  <!-- ===== المنهج ===== -->
+  <section class="card" id="method" aria-labelledby="method-h">
+    <h2 id="method-h">المنهج وحدود الدقة</h2>
+    <p class="lead">بصراحة كاملة: هذا ميزان للتعليم والتدريب اليومي، لا بديل عن برنامج فلكي احترافي عند الحكم الدقيق.</p>
+    <div class="formula"><span class="f">الشمس والقمر:</span> صيغ تقريبية منخفضة الدقة من نوع صيغ ميوس في <span class="num">Astronomical Algorithms</span>: طول الشمس من متوسط طولها وشذوذها، وطول القمر من متوسط طوله مع أكبر حدود الاضطراب (الاختلاف والتباين وغيرهما). الشمس في حدود دقائق قوسية، والقمر غالبًا في حدود بضع دقائق قوسية وقد يبلغ نحو <span class="num">0.1°</span>، فلا تعتمد عليه وحده إذا كان القمر على حدّ منزلة أو برج.</div>
+    <div class="formula"><span class="f">الطور والعمر والإضاءة:</span> من الاستطالة بين القمر والشمس. عمر القمر هو الزمن منذ آخر محاق محسوب بالصيغ نفسها، ومواعيد المحاق والبدر التالي تقريبية في حدود عشرات الدقائق.</div>
+    <div class="formula"><span class="f">المنزلة ودخولها وخروجها:</span> القسمة المتساوية الاستوائية من أول الحمل، ووقتا الدخول والخروج محلولان من حركة القمر المحسوبة نفسها، فيرثان خطأ طوله.</div>
+    <div class="formula"><span class="f">الشروق والغروب:</span> تقريب فلكي عام من ميل الشمس وخطي العرض والطول، في حدود دقائق قليلة، ولا يصلح لمواقيت الصلاة. عند الحاجة أدخلهما يدويًا من تقويم موثوق، والساعات الكوكبية ترث دقتهما.</div>
+    <div class="formula"><span class="f">البحران والأسهم:</span> حسابات دقيقة رياضيًا من المدخلات نفسها؛ خطؤها من خطأ المواضع المدخلة وافتراض ثبات سرعة القمر في البحران.</div>
+    <h3>أسماء المنازل الثمانية والعشرين بالترتيب</h3>
+    <p id="mansion-list" style="margin:0"></p>
+    <h3>كيف تستعمله كل يوم؟</h3>
+    <ul class="tight">
+      <li>افتحه فيبقى على «الآن في القاهرة»، واقرأ برج القمر ومنزلته وطوره وعمره.</li>
+      <li>انظر ساعتك الكوكبية الحالية في الجدول المظلل، وقارنها بما خططت له.</li>
+      <li>قبل أن تحكم، خذ المواضع الدقيقة من برنامجك الفلكي وقارنها هنا؛ فإن اختلف القمر عن حدّ منزلة فالبرنامج هو المرجع.</li>
+      <li>الملف يعمل دون اتصال بعد حفظه، ولا يرسل شيئًا إلى أي خادم.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <b>ميزان السماء | التنجيم التقليدي</b><br>
+    إعداد / محمد عزالدين
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var SIGNS=[
+ {n:"الحمل",g:"♈",el:"ناري",ruler:"المريخ",color:"#c2543a"},
+ {n:"الثور",g:"♉",el:"ترابي",ruler:"الزهرة",color:"#8a7a3c"},
+ {n:"الجوزاء",g:"♊",el:"هوائي",ruler:"عطارد",color:"#c9a227"},
+ {n:"السرطان",g:"♋",el:"مائي",ruler:"القمر",color:"#2f6da3"},
+ {n:"الأسد",g:"♌",el:"ناري",ruler:"الشمس",color:"#c2543a"},
+ {n:"العذراء",g:"♍",el:"ترابي",ruler:"عطارد",color:"#8a7a3c"},
+ {n:"الميزان",g:"♎",el:"هوائي",ruler:"الزهرة",color:"#c9a227"},
+ {n:"العقرب",g:"♏",el:"مائي",ruler:"المريخ",color:"#2f6da3"},
+ {n:"القوس",g:"♐",el:"ناري",ruler:"المشتري",color:"#c2543a"},
+ {n:"الجدي",g:"♑",el:"ترابي",ruler:"زحل",color:"#8a7a3c"},
+ {n:"الدلو",g:"♒",el:"هوائي",ruler:"زحل",color:"#c9a227"},
+ {n:"الحوت",g:"♓",el:"مائي",ruler:"المشتري",color:"#2f6da3"}
+];
+var MANSIONS=["الشرطان","البطين","الثريا","الدبران","الهقعة","الهنعة","الذراع",
+ "النثرة","الطرف","الجبهة","الزبرة","الصرفة","العواء","السماك الأعزل",
+ "الغفر","الزبانى","الإكليل","القلب","الشولة","النعائم","البلدة",
+ "سعد الذابح","سعد بلع","سعد السعود","سعد الأخبية","الفرغ المقدم","الفرغ المؤخر","بطن الحوت"];
+var WIDTH=360/28;
+var WEEKDAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var DAY_RULERS=["الشمس","القمر","المريخ","عطارد","المشتري","الزهرة","زحل"]; /* by weekday Sun..Sat */
+var CHALDEAN=["زحل","المشتري","المريخ","الشمس","الزهرة","عطارد","القمر"];
+var PLANET_GLYPH={"زحل":"♄","المشتري":"♃","المريخ":"♂","الشمس":"☉","الزهرة":"♀","عطارد":"☿","القمر":"☽"};
+var PHASES=["المحاق (قمر جديد)","الهلال المتزايد","التربيع الأول","الأحدب المتزايد","البدر","الأحدب المتناقص","التربيع الأخير","الهلال المتناقص"];
+
+function $(id){return document.getElementById(id);}
+function norm(d){d=d%360;return d<0?d+360:d;}
+function rad(d){return d*Math.PI/180;}
+function pad(n){return (n<10?"0":"")+n;}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+
+/* ---------- time helpers ---------- */
+function parseDate(v){var p=v.split("-");return {y:+p[0],m:+p[1],d:+p[2]};}
+function parseTime(v){var p=(v||"00:00").split(":");return {hh:+p[0]||0,mm:+p[1]||0};}
+/* local wall time + tz offset -> Julian Day (UT) */
+function jdFromLocal(dt,tm,tz){
+  var ms=Date.UTC(dt.y,dt.m-1,dt.d,tm.hh,tm.mm)-tz*3600000;
+  return ms/86400000+2440587.5;
+}
+function msFromJD(jd){return (jd-2440587.5)*86400000;}
+/* JD -> local wall parts given tz offset */
+function localParts(jd,tz){
+  var d=new Date(msFromJD(jd)+tz*3600000);
+  return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),
+          hh:d.getUTCHours(),mm:d.getUTCMinutes(),wd:d.getUTCDay()};
+}
+function fmtDate(p){return WEEKDAYS[p.wd]+" "+p.d+" "+MONTHS[p.m-1]+" "+p.y;}
+function fmtClock(hh,mm){return pad(hh)+":"+pad(mm);}
+function fmtLocal(jd,tz){var p=localParts(jd,tz);return fmtDate(p)+" — "+fmtClock(p.hh,p.mm);}
+function weekdayOf(dt){return new Date(Date.UTC(dt.y,dt.m-1,dt.d)).getUTCDay();}
+function addDays(dt,n){
+  var d=new Date(Date.UTC(dt.y,dt.m-1,dt.d+n));
+  return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()};
+}
+function dateInputValue(dt){return dt.y+"-"+pad(dt.m)+"-"+pad(dt.d);}
+
+/* ---------- Sun & Moon (low precision, Meeus-style) ---------- */
+function sunLon(jd){
+  var n=jd-2451545.0;
+  var L=norm(280.460+0.9856474*n);
+  var g=rad(norm(357.528+0.9856003*n));
+  return norm(L+1.915*Math.sin(g)+0.020*Math.sin(2*g));
+}
+var MOON_TERMS=[ /* D, M, M', F, coefficient degrees */
+ [0,0,1,0,6.288774],[2,0,-1,0,1.274027],[2,0,0,0,0.658314],[0,0,2,0,0.213618],
+ [0,1,0,0,-0.185116],[0,0,0,2,-0.114332],[2,0,-2,0,0.058793],[2,-1,-1,0,0.057066],
+ [2,0,1,0,0.053322],[2,-1,0,0,0.045758],[0,1,-1,0,-0.040923],[1,0,0,0,-0.034720],
+ [0,1,1,0,-0.030383],[2,0,0,-2,0.015327],[0,0,1,2,-0.012528],[0,0,1,-2,0.010980],
+ [4,0,-1,0,0.010034],[0,0,3,0,0.008548],[4,0,-2,0,0.008545],[2,1,-1,0,-0.007888],
+ [2,1,0,0,-0.006766],[1,0,-1,0,-0.005163],[1,1,0,0,0.004987],[2,-1,1,0,0.004036],
+ [2,0,2,0,0.003994],[4,0,0,0,0.003861],[2,0,-3,0,0.003665],[2,1,-2,0,-0.002689],
+ [0,1,-2,0,-0.002602],[2,0,-1,2,0.002390],[2,-2,0,0,-0.002348],[1,0,1,0,0.002236],
+ [2,-2,-1,0,-0.002120],[0,1,2,0,-0.002069],[2,0,0,2,-0.002048]
+];
+function moonPos(jd){
+  var T=(jd-2451545.0)/36525;
+  var Lp=norm(218.3164477+481267.88123421*T);
+  var D=norm(297.8501921+445267.1114034*T);
+  var M=norm(357.5291092+35999.0502909*T);
+  var Mp=norm(134.9633964+477198.8675055*T);
+  var F=norm(93.2720950+483202.0175233*T);
+  var lam=Lp,i,t;
+  for(i=0;i<MOON_TERMS.length;i++){t=MOON_TERMS[i];
+    lam+=t[4]*Math.sin(rad(t[0]*D+t[1]*M+t[2]*Mp+t[3]*F));}
+  var lat=5.128122*Math.sin(rad(F))+0.280602*Math.sin(rad(Mp+F))
+         +0.277693*Math.sin(rad(Mp-F))+0.173238*Math.sin(rad(2*D-F))
+         +0.055413*Math.sin(rad(2*D+F-Mp))+0.046272*Math.sin(rad(2*D-F-Mp))
+         +0.032573*Math.sin(rad(2*D+F));
+  return {lon:norm(lam),lat:lat};
+}
+function elongation(jd){return norm(moonPos(jd).lon-sunLon(jd));}
+function signedDiff(a,b){return ((a-b+540)%360)-180;}
+/* find JD where f(jd) crosses 0, scanning from start in direction dir (+1/-1) */
+function findCrossing(f,start,dir){
+  var step=0.25*dir, prev=start, fp=f(prev), i, cur, fc;
+  for(i=0;i<220;i++){
+    cur=prev+step; fc=f(cur);
+    /* ignore the +/-180 wrap jump of signedDiff: a real crossing is continuous */
+    if(Math.abs(fc-fp)<90&&((fp<=0&&fc>0)||(fp>=0&&fc<0))){
+      var a=prev,b=cur,fa=fp,j;
+      for(j=0;j<40;j++){var mid=(a+b)/2,fm=f(mid);
+        if((fa<=0&&fm>0)||(fa>=0&&fm<0)){b=mid;}else{a=mid;fa=fm;}}
+      return (a+b)/2;
+    }
+    prev=cur;fp=fc;
+  }
+  return null;
+}
+function moonSpeed(jd){
+  var h=0.25;
+  return signedDiff(moonPos(jd+h).lon,moonPos(jd-h).lon)/(2*h);
+}
+
+/* ---------- formatting longitudes ---------- */
+function signIndex(lon){return Math.floor(norm(lon)/30)%12;}
+function fmtLon(lon){
+  lon=norm(lon);var s=signIndex(lon),within=lon-s*30;
+  var d=Math.floor(within),m=Math.floor((within-d)*60);
+  if(m===60){m=0;d++;}
+  if(d===30){d=0;s=(s+1)%12;}
+  return SIGNS[s].g+" "+SIGNS[s].n+" "+d+"°"+pad(m)+"′";
+}
+function fmtAbs(lon){return norm(lon).toFixed(2)+"°";}
+function mansionOf(lon){
+  var idx=Math.floor(norm(lon)/WIDTH)%28;
+  return {i:idx,num:idx+1,name:MANSIONS[idx],start:idx*WIDTH,end:(idx+1)*WIDTH,
+          within:norm(lon)-idx*WIDTH,remain:(idx+1)*WIDTH-norm(lon)};
+}
+function fmtDegMin(x){
+  var d=Math.floor(x),m=Math.round((x-d)*60);
+  if(m===60){m=0;d++;}
+  return d+"°"+pad(m)+"′";
+}
+
+/* ---------- sunrise / sunset (NOAA approximation) ---------- */
+function sunriseSunset(dt,lat,lon,tz){
+  var start=Date.UTC(dt.y,0,0), cur=Date.UTC(dt.y,dt.m-1,dt.d);
+  var doy=Math.round((cur-start)/86400000);
+  var leap=(dt.y%4===0&&(dt.y%100!==0||dt.y%400===0));
+  var gamma=2*Math.PI/(leap?366:365)*(doy-1);
+  var eqtime=229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)
+    -0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
+  var decl=0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)
+    -0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)
+    -0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
+  var latr=rad(lat);
+  var cosha=(Math.cos(rad(90.833))/(Math.cos(latr)*Math.cos(decl)))-(Math.tan(latr)*Math.tan(decl));
+  if(cosha<-1||cosha>1)return null; /* polar day/night */
+  var ha=Math.acos(cosha)*180/Math.PI;
+  return {
+    sunrise:720-4*(lon+ha)-eqtime+tz*60,
+    noon:720-4*lon-eqtime+tz*60,
+    sunset:720-4*(lon-ha)-eqtime+tz*60
+  };
+}
+function minutesToClock(mins){
+  mins=((Math.round(mins)%1440)+1440)%1440;
+  return fmtClock(Math.floor(mins/60),mins%60);
+}
+
+/* ---------- moon phase drawing ---------- */
+function moonLitPath(cx,cy,r,illum,waxing){
+  /* illum 0..1. Lit limb on the right when waxing (N hemisphere). */
+  var k=clamp(illum,0,1);
+  var rx=Math.max(0.01,r*Math.abs(1-2*k));
+  var top=(cx)+" "+(cy-r), bot=cx+" "+(cy+r);
+  if(waxing){
+    /* outer right semicircle top->bottom, terminator back bottom->top */
+    var sweepTerm=(k<0.5)?1:0;
+    return "M "+top+" A "+r+" "+r+" 0 0 1 "+bot+
+           " A "+rx.toFixed(2)+" "+r+" 0 0 "+sweepTerm+" "+top+" Z";
+  }else{
+    var sweepTerm2=(k<0.5)?0:1;
+    return "M "+top+" A "+r+" "+r+" 0 0 0 "+bot+
+           " A "+rx.toFixed(2)+" "+r+" 0 0 "+sweepTerm2+" "+top+" Z";
+  }
+}
+
+/* ---------- zodiac wheel ---------- */
+function polar(cx,cy,r,lon){
+  var a=Math.PI-rad(lon); /* 0 Aries at left, increasing longitude downward first */
+  return [cx+r*Math.cos(a),cy+r*Math.sin(a)];
+}
+function arcPath(cx,cy,rOut,rIn,lon1,lon2){
+  var p1=polar(cx,cy,rOut,lon1),p2=polar(cx,cy,rOut,lon2);
+  var p3=polar(cx,cy,rIn,lon2),p4=polar(cx,cy,rIn,lon1);
+  var large=((lon2-lon1)>180)?1:0;
+  /* increasing longitude runs counterclockwise on screen -> sweep 0 for outer arc */
+  return "M "+p1[0].toFixed(1)+" "+p1[1].toFixed(1)+
+    " A "+rOut+" "+rOut+" 0 "+large+" 0 "+p2[0].toFixed(1)+" "+p2[1].toFixed(1)+
+    " L "+p3[0].toFixed(1)+" "+p3[1].toFixed(1)+
+    " A "+rIn+" "+rIn+" 0 "+large+" 1 "+p4[0].toFixed(1)+" "+p4[1].toFixed(1)+" Z";
+}
+function buildWheel(sunL,moonL,illum,waxing){
+  var cx=230,cy=230,R=218,rSignOut=196,rSignIn=138,rManOut=214,rManIn=200;
+  var s='<svg viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg" role="presentation">';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#081633" stroke="#d9b45b" stroke-width="1.5"/>';
+  var i,man=mansionOf(moonL);
+  /* mansion ring ticks + highlighted mansion */
+  s+='<path d="'+arcPath(cx,cy,rManOut,rManIn,man.start,man.end)+'" fill="#d9b45b" opacity="0.9"/>';
+  for(i=0;i<28;i++){
+    var a=polar(cx,cy,rManIn,i*WIDTH),b=polar(cx,cy,rManOut,i*WIDTH);
+    s+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="rgba(217,180,91,.45)" stroke-width="1"/>';
+  }
+  /* sign segments */
+  for(i=0;i<12;i++){
+    s+='<path d="'+arcPath(cx,cy,rSignOut,rSignIn,i*30,(i+1)*30)+'" fill="'+SIGNS[i].color+'" fill-opacity="0.82" stroke="#060f26" stroke-width="1.5"/>';
+    var mid=polar(cx,cy,(rSignOut+rSignIn)/2,i*30+15);
+    s+='<text x="'+mid[0].toFixed(1)+'" y="'+(mid[1]-4).toFixed(1)+'" text-anchor="middle" font-size="19" fill="#fff7e0">'+SIGNS[i].g+'</text>';
+    s+='<text x="'+mid[0].toFixed(1)+'" y="'+(mid[1]+15).toFixed(1)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff7e0">'+SIGNS[i].n+'</text>';
+    /* degree ticks each 10 */
+    var j;for(j=1;j<3;j++){
+      var t1=polar(cx,cy,rSignIn,i*30+j*10),t2=polar(cx,cy,rSignIn+9,i*30+j*10);
+      s+='<line x1="'+t1[0].toFixed(1)+'" y1="'+t1[1].toFixed(1)+'" x2="'+t2[0].toFixed(1)+'" y2="'+t2[1].toFixed(1)+'" stroke="rgba(255,247,224,.55)" stroke-width="1"/>';
+    }
+  }
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rSignIn+'" fill="#0a1838" stroke="rgba(217,180,91,.5)"/>';
+  /* Sun & Moon markers */
+  function marker(lon,glyph,color,r){
+    var p=polar(cx,cy,r,lon),q=polar(cx,cy,rSignIn,lon);
+    return '<line x1="'+q[0].toFixed(1)+'" y1="'+q[1].toFixed(1)+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="'+color+'" stroke-width="1.6"/>'+
+      '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="15" fill="#081633" stroke="'+color+'" stroke-width="1.8"/>'+
+      '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+6).toFixed(1)+'" text-anchor="middle" font-size="17" fill="'+color+'">'+glyph+'</text>';
+  }
+  s+=marker(sunL,"☉","#f0d48a",112);
+  s+=marker(moonL,"☽","#dfe9ff",80);
+  /* centre phase moon */
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="34" fill="#16294f" stroke="rgba(217,180,91,.6)"/>';
+  s+='<path d="'+moonLitPath(cx,cy,34,illum,waxing)+'" fill="#f4ecd4"/>';
+  s+='</svg>';
+  return s;
+}
+
+/* ---------- state ---------- */
+var state={jd:null,tz:2,dt:null,tm:null,sunL:0,moonL:0,moonLat:0,speed:13.2,calY:2026,calM:12};
+
+function stat(k,v,d){
+  return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+
+    (d?'<div class="d">'+d+'</div>':"")+'</div>';
+}
+
+function readMoment(){
+  var dv=$("in-date").value,tv=$("in-time").value;
+  if(!dv||!tv)return null;
+  var dt=parseDate(dv),tm=parseTime(tv);
+  var tz=parseFloat($("in-tz").value),lat=parseFloat($("in-lat").value),lon=parseFloat($("in-lon").value);
+  if(isNaN(tz)||isNaN(lat)||isNaN(lon))return {error:"راجع فرق التوقيت وخطي العرض والطول: لا بد أن تكون أرقامًا."};
+  if(lat<-90||lat>90)return {error:"خط العرض بين ‎-90‎ و‎90‎."};
+  if(lon<-180||lon>180)return {error:"خط الطول بين ‎-180‎ و‎180‎."};
+  if(tz<-12||tz>14)return {error:"فرق التوقيت عن UTC بين ‎-12‎ و‎+14‎ ساعة."};
+  return {dt:dt,tm:tm,tz:tz,lat:lat,lon:lon,place:$("in-place").value.trim()||"المكان المختار",
+          jd:jdFromLocal(dt,tm,tz)};
+}
+
+function renderMoment(){
+  var m=readMoment(),err=$("err");
+  if(!m||m.error){
+    err.textContent=m&&m.error?m.error:"أدخل تاريخًا ووقتًا صحيحين.";
+    err.classList.add("show");return;
+  }
+  err.classList.remove("show");
+  state.jd=m.jd;state.tz=m.tz;state.dt=m.dt;state.tm=m.tm;
+  var jd=m.jd,tz=m.tz;
+  var sunL=sunLon(jd),mp=moonPos(jd),moonL=mp.lon;
+  state.sunL=sunL;state.moonL=moonL;state.moonLat=mp.lat;
+  state.speed=moonSpeed(jd);
+  var elong=norm(moonL-sunL);
+  var illum=(1-Math.cos(rad(elong)))/2;
+  var waxing=elong<180;
+  var phaseIdx=Math.floor(((elong+22.5)%360)/45);
+  var prevNew=findCrossing(function(x){return signedDiff(elongation(x),0);},jd,-1);
+  var nextNew=findCrossing(function(x){return signedDiff(elongation(x),0);},jd,1);
+  var nextFull=findCrossing(function(x){return signedDiff(elongation(x),180);},jd,1);
+  var age=prevNew?(jd-prevNew):null;
+  var man=mansionOf(moonL);
+  var exitJD=findCrossing(function(x){return signedDiff(moonPos(x).lon,man.end%360);},jd,1);
+  var enterJD=findCrossing(function(x){return signedDiff(moonPos(x).lon,man.start);},jd,-1);
+
+  $("moment-line").innerHTML="لحظة الحساب: <b>"+fmtDate({y:m.dt.y,m:m.dt.m,d:m.dt.d,wd:weekdayOf(m.dt)})+
+    " — "+fmtClock(m.tm.hh,m.tm.mm)+"</b> في "+m.place+
+    " (UTC"+(tz>=0?"+":"")+tz+"). كل النتائج التالية لهذه اللحظة.";
+  $("wheel").innerHTML=buildWheel(sunL,moonL,illum,waxing);
+
+  $("sunmoon-stats").innerHTML=
+    stat("الشمس ☉",fmtLon(sunL),"الطول المطلق <span class='num'>"+fmtAbs(sunL)+"</span> — برج "+SIGNS[signIndex(sunL)].el+"، ربّه "+SIGNS[signIndex(sunL)].ruler)+
+    stat("القمر ☽",fmtLon(moonL),"الطول المطلق <span class='num'>"+fmtAbs(moonL)+"</span> — برج "+SIGNS[signIndex(moonL)].el+"، ربّه "+SIGNS[signIndex(moonL)].ruler)+
+    stat("عرض القمر",fmtDegMin(Math.abs(mp.lat))+(mp.lat>=0?" شمالًا":" جنوبًا"),"بُعده عن دائرة البروج تقريبًا")+
+    stat("سرعة القمر",state.speed.toFixed(2)+"° / يوم","حركته الحالية في الطول، وبها تُقدَّر أزمنة البلوغ");
+
+  $("mansion-line").innerHTML="القمر في المنزلة <b>"+man.num+" — "+man.name+"</b>، من "+
+    fmtLon(man.start)+" إلى ما قبل "+fmtLon(man.end)+". قطع منها "+fmtDegMin(man.within)+
+    " وبقي له "+fmtDegMin(man.remain)+"."+
+    (enterJD?"<br>دخلها تقريبًا: "+fmtLocal(enterJD,tz)+".":"")+
+    (exitJD?"<br>يخرج منها إلى <b>"+MANSIONS[(man.i+1)%28]+"</b> تقريبًا: "+fmtLocal(exitJD,tz)+".":"");
+
+  var ageTxt=age===null?"—":Math.floor(age)+" يوم و"+Math.round((age-Math.floor(age))*24)+" ساعة";
+  $("phase-stats").innerHTML=
+    stat("طور القمر",PHASES[phaseIdx],waxing?"متزايد النور: يبتعد عن الشمس شرقًا":"متناقص النور: يقترب من الشمس")+
+    stat("عمر القمر",ageTxt,"منذ آخر محاق محسوب")+
+    stat("الإضاءة",Math.round(illum*100)+"٪","من قرص القمر كما يُرى من الأرض")+
+    stat("الاستطالة",elong.toFixed(1)+"°","بُعد القمر عن الشمس شرقًا")+
+    stat("المحاق التالي",nextNew?fmtLocal(nextNew,tz):"—","بداية دورة قمرية جديدة تقريبًا")+
+    stat("البدر التالي",nextFull?fmtLocal(nextFull,tz):"—","اكتمال النور تقريبًا");
+
+  renderHours(m);
+  renderCalendar();
+  renderCrisis();
+}
+
+/* ---------- planetary hours ---------- */
+function sunTimesFor(dt,m){
+  if($("in-manual-sun").checked){
+    var sr=parseTime($("in-sunrise-manual").value),ss=parseTime($("in-sunset-manual").value);
+    return {sunrise:sr.hh*60+sr.mm,sunset:ss.hh*60+ss.mm,noon:(sr.hh*60+sr.mm+ss.hh*60+ss.mm)/2,manual:true};
+  }
+  var r=sunriseSunset(dt,m.lat,m.lon,m.tz);
+  if(r)r.manual=false;
+  return r;
+}
+function renderHours(m){
+  var nowMin=m.tm.hh*60+m.tm.mm;
+  var today=sunTimesFor(m.dt,m);
+  var statsEl=$("sun-stats"),nowEl=$("hour-now");
+  if(!today){
+    statsEl.innerHTML=stat("الشروق والغروب","لا شروق أو لا غروب","في هذا العرض والتاريخ لا تعبر الشمس الأفق. فعّل الإدخال اليدوي.");
+    nowEl.textContent="فعّل «إدخال الشروق والغروب يدويًا» لحساب الساعات الكوكبية هنا.";
+    $("day-hours").innerHTML="";$("night-hours").innerHTML="";
+    return;
+  }
+  /* cycle date: the sunrise that began the current planetary day */
+  var cycle=m.dt;
+  if(nowMin<today.sunrise)cycle=addDays(m.dt,-1);
+  var cyc=sunTimesFor(cycle,m);
+  var nextDay=addDays(cycle,1);
+  var nxt=sunTimesFor(nextDay,m);
+  if(!cyc||!nxt){nowEl.textContent="تعذر حساب شروق اليوم المجاور؛ جرّب الإدخال اليدوي.";return;}
+  var sunriseAbs=0; /* minutes from cycle-date 00:00 local */
+  var sr=cyc.sunrise,ss=cyc.sunset,nextSr=1440+nxt.sunrise;
+  var dayLen=(ss-sr)/12,nightLen=(nextSr-ss)/12;
+  var wd=weekdayOf(cycle),ruler=DAY_RULERS[wd];
+  var startIdx=CHALDEAN.indexOf(ruler);
+  /* current moment in minutes from cycle midnight */
+  var curAbs=nowMin+((cycle.y===m.dt.y&&cycle.m===m.dt.m&&cycle.d===m.dt.d)?0:1440);
+  var isDay=curAbs>=sr&&curAbs<ss;
+  var curHourIdx,curStart,curEnd;
+  if(isDay){curHourIdx=Math.floor((curAbs-sr)/dayLen);curStart=sr+curHourIdx*dayLen;curEnd=curStart+dayLen;}
+  else{curHourIdx=12+Math.floor((curAbs-ss)/nightLen);curStart=ss+(curHourIdx-12)*nightLen;curEnd=curStart+nightLen;}
+  curHourIdx=clamp(curHourIdx,0,23);
+  var curPlanet=CHALDEAN[(startIdx+curHourIdx)%7];
+
+  statsEl.innerHTML=
+    stat("الشروق",minutesToClock(today.sunrise),today.manual?"مدخل يدويًا":"تقريبي من خطي العرض والطول")+
+    stat("الزوال (منتصف النهار)",minutesToClock(today.noon),"أعلى ارتفاع للشمس تقريبًا")+
+    stat("الغروب",minutesToClock(today.sunset),today.manual?"مدخل يدويًا":"تقريبي، في حدود دقائق")+
+    stat("طول النهار",Math.floor((today.sunset-today.sunrise)/60)+" ساعة و"+Math.round((today.sunset-today.sunrise)%60)+" دقيقة",
+         "الساعة النهارية الكوكبية "+Math.round(dayLen)+" دقيقة، والليلية "+Math.round(nightLen)+" دقيقة");
+
+  nowEl.innerHTML="دورة اليوم الكوكبي: <b>"+WEEKDAYS[wd]+" "+cycle.d+" "+MONTHS[cycle.m-1]+" "+cycle.y+
+    "</b>، ربّ اليوم <b>"+PLANET_GLYPH[ruler]+" "+ruler+"</b>. لحظتك في "+
+    (isDay?"النهار":"الليل")+"، في الساعة الكوكبية <b>"+((curHourIdx%12)+1)+"</b> وربّها <b>"+
+    PLANET_GLYPH[curPlanet]+" "+curPlanet+"</b>، من "+minutesToClock(curStart)+" إلى "+minutesToClock(curEnd)+".";
+
+  function rows(from,len,offset){
+    var h="",i;
+    for(i=0;i<12;i++){
+      var p=CHALDEAN[(startIdx+offset+i)%7];
+      var a=from+i*len,b=a+len;
+      h+='<tr'+(offset+i===curHourIdx?' class="now"':"")+"><td>"+(i+1)+"</td><td><span class='glyph'>"+
+        PLANET_GLYPH[p]+"</span> "+p+"</td><td class='num'>"+minutesToClock(a)+"</td><td class='num'>"+minutesToClock(b)+"</td></tr>";
+    }
+    return h;
+  }
+  $("day-hours-h").textContent="ساعات النهار — "+WEEKDAYS[wd]+" (ربّه "+ruler+")";
+  $("night-hours-h").textContent="ساعات الليل — ليلة "+WEEKDAYS[wd];
+  $("day-hours").innerHTML=rows(sr,dayLen,0);
+  $("night-hours").innerHTML=rows(ss,nightLen,12);
+}
+
+/* ---------- monthly lunar calendar ---------- */
+function renderCalendar(){
+  var m=readMoment();if(!m||m.error)return;
+  var y=state.calY,mo=state.calM;
+  $("in-month").value=y+"-"+pad(mo);
+  var firstWd=weekdayOf({y:y,m:mo,d:1});
+  var days=new Date(Date.UTC(y,mo,0)).getUTCDate();
+  var h="",i;
+  for(i=0;i<7;i++)h+='<div class="dow">'+WEEKDAYS[i]+'</div>';
+  for(i=0;i<firstWd;i++)h+='<div class="blank"></div>';
+  for(var d=1;d<=days;d++){
+    var jd=jdFromLocal({y:y,m:mo,d:d},{hh:12,mm:0},m.tz);
+    var moonL=moonPos(jd).lon,elong=norm(moonL-sunLon(jd));
+    var illum=(1-Math.cos(rad(elong)))/2,waxing=elong<180;
+    var man=mansionOf(moonL);
+    var sel=(state.dt&&state.dt.y===y&&state.dt.m===mo&&state.dt.d===d);
+    h+='<button type="button" class="day'+(sel?" sel":"")+'" data-day="'+d+'" aria-label="'+
+      d+" "+MONTHS[mo-1]+"، الإضاءة "+Math.round(illum*100)+"٪، المنزلة "+man.name+'">'+
+      '<span class="dn">'+d+'</span>'+
+      '<svg class="mi" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">'+
+      '<circle cx="15" cy="15" r="12" fill="#16294f" stroke="rgba(217,180,91,.5)"/>'+
+      '<path d="'+moonLitPath(15,15,12,illum,waxing)+'" fill="#f4ecd4"/></svg>'+
+      '<span class="dm">'+man.name+'</span>'+
+      '<span class="dp">'+Math.round(illum*100)+'٪ · '+SIGNS[signIndex(moonL)].g+' '+SIGNS[signIndex(moonL)].n+'</span>'+
+      '</button>';
+  }
+  $("cal-grid").innerHTML=h;
+  var btns=$("cal-grid").querySelectorAll("button.day");
+  for(i=0;i<btns.length;i++){
+    btns[i].addEventListener("click",function(){
+      var day=+this.getAttribute("data-day");
+      $("in-date").value=dateInputValue({y:state.calY,m:state.calM,d:day});
+      renderMoment();
+      document.getElementById("moon").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  }
+}
+
+/* ---------- crisis days ---------- */
+var CRISIS=[
+ {off:60,name:"التسديس الأول"},
+ {off:90,name:"التربيع الأول"},
+ {off:180,name:"المقابلة"},
+ {off:270,name:"التربيع الثاني"},
+ {off:300,name:"التسديس الثاني"},
+ {off:360,name:"العودة إلى الموضع"}
+];
+function renderCrisis(){
+  var sign=+$("cr-sign").value,deg=clamp(parseFloat($("cr-deg").value)||0,0,29),
+      min=clamp(parseFloat($("cr-min").value)||0,0,59),
+      speed=clamp(parseFloat($("cr-speed").value)||13.2,5,20);
+  var base=sign*30+deg+min/60,h="",i;
+  for(i=0;i<CRISIS.length;i++){
+    var lon=norm(base+CRISIS[i].off),man=mansionOf(lon);
+    var when=(state.jd!==null)?fmtLocal(state.jd+CRISIS[i].off/speed,state.tz):"—";
+    h+="<tr><td><b>"+CRISIS[i].name+"</b></td><td class='num'>+"+CRISIS[i].off+"°</td><td>"+
+      fmtLon(lon)+" <span class='muted num'>("+fmtAbs(lon)+")</span></td><td>"+
+      man.num+" — "+man.name+"</td><td>"+when+"</td></tr>";
+  }
+  $("crisis-body").innerHTML=h;
+}
+
+/* ---------- lots ---------- */
+function lotInput(prefix){
+  var sign=+$("lot-"+prefix+"-sign").value,
+      deg=clamp(parseFloat($("lot-"+prefix+"-deg").value)||0,0,29),
+      min=clamp(parseFloat($("lot-"+prefix+"-min").value)||0,0,59);
+  return sign*30+deg+min/60;
+}
+function houseOf(lon,ascLon){
+  return ((signIndex(lon)-signIndex(ascLon)+12)%12)+1;
+}
+function renderLots(){
+  var asc=lotInput("asc"),sun=lotInput("sun"),moon=lotInput("moon");
+  var sunHouse=houseOf(sun,asc);
+  /* above horizon iff Sun is in the half of the zodiac from Descendant to Ascendant */
+  var above=norm(sun-asc)>180;
+  var onHorizon=Math.abs(norm(sun-asc)-180)<0.001||norm(sun-asc)<0.001;
+  var day=above;
+  var reason;
+  if(sunHouse>=8&&sunHouse<=12)reason="الشمس في البيت "+sunHouse+" فوق الأفق";
+  else if(sunHouse>=2&&sunHouse<=6)reason="الشمس في البيت "+sunHouse+" تحت الأفق";
+  else if(sunHouse===1)reason="الشمس في برج الطالع نفسه، ودرجتها "+(above?"أقل من درجة الطالع فقد طلعت وصارت فوق الأفق":"أكبر من درجة الطالع فلم تطلع بعد وهي تحت الأفق");
+  else reason="الشمس في برج الغارب نفسه، ودرجتها "+(above?"أكبر من درجة الغارب فلم تغرب بعد وهي فوق الأفق":"أقل من درجة الغارب فقد غربت وصارت تحت الأفق");
+  var sectName=day?"نهارية":"ليلية";
+  var sectLight=day?"الشمس ☉":"القمر ☽";
+  var benefic=day?"المشتري ♃":"الزهرة ♀";
+  var maleficSect=day?"زحل ♄":"المريخ ♂";
+  var maleficContra=day?"المريخ ♂":"زحل ♄";
+  $("sect-line").innerHTML="برج الطالع <b>"+SIGNS[signIndex(asc)].n+"</b>، وبرج الشمس <b>"+
+    SIGNS[signIndex(sun)].n+"</b> في البيت <b>"+sunHouse+"</b> بالبروج الكاملة؛ "+reason+
+    "، فالخريطة <b>"+sectName+"</b>. نور الفرقة "+sectLight+"، وسعدها "+benefic+
+    "، ونحسها "+maleficSect+"، والنحس المخالف (نحس الخطر) "+maleficContra+"."+
+    (onHorizon?" <b>تنبيه:</b> الشمس على الأفق تقريبًا، فالفرقة على الحدّ وراجع وقت الولادة.":"");
+  var fortune=day?norm(asc+moon-sun):norm(asc+sun-moon);
+  var spirit=day?norm(asc+sun-moon):norm(asc+moon-sun);
+  function lotStat(title,lon){
+    var s=SIGNS[signIndex(lon)];
+    return stat(title,fmtLon(lon),"الطول المطلق <span class='num'>"+fmtAbs(lon)+"</span> — البيت "+
+      houseOf(lon,asc)+" بالبروج الكاملة، وحاكمه "+s.ruler);
+  }
+  $("lot-stats").innerHTML=lotStat("سهم السعادة",fortune)+lotStat("سهم الروح",spirit);
+  function step(title,formula,a,b,c,result){
+    return '<div class="formula"><span class="f">'+title+':</span> '+formula+
+      ' = <span class="num">'+a.toFixed(2)+'° '+(b>=0?"+":"−")+' '+Math.abs(b).toFixed(2)+
+      '° − '+c.toFixed(2)+'°</span>، وبعد إرجاعه إلى ما دون ٣٦٠°: <span class="num">'+
+      fmtAbs(result)+'</span> أي <b>'+fmtLon(result)+'</b>.</div>';
+  }
+  $("lot-steps").innerHTML=
+    '<div class="formula"><span class="f">الدرجات المطلقة:</span> الطالع <span class="num">'+fmtAbs(asc)+
+    '</span>، الشمس <span class="num">'+fmtAbs(sun)+'</span>، القمر <span class="num">'+fmtAbs(moon)+'</span>.</div>'+
+    step("سهم السعادة "+(day?"نهارًا":"ليلًا"),
+         day?"الطالع + القمر − الشمس":"الطالع + الشمس − القمر",
+         asc,day?moon:sun,day?sun:moon,fortune)+
+    step("سهم الروح "+(day?"نهارًا":"ليلًا"),
+         day?"الطالع + الشمس − القمر":"الطالع + القمر − الشمس",
+         asc,day?sun:moon,day?moon:sun,spirit);
+}
+
+/* ---------- presets & wiring ---------- */
+function cairoNow(){
+  try{
+    var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",
+      day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+    var o={};parts.forEach(function(p){o[p.type]=p.value;});
+    var hh=(+o.hour)%24;
+    /* offset: compare Cairo wall time as UTC against real now */
+    var asUTC=Date.UTC(+o.year,+o.month-1,+o.day,hh,+o.minute);
+    var offset=Math.round((asUTC-Date.now())/3600000);
+    return {dt:{y:+o.year,m:+o.month,d:+o.day},tm:{hh:hh,mm:+o.minute},tz:offset};
+  }catch(e){
+    var n=new Date();
+    return {dt:{y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate()},
+            tm:{hh:n.getHours(),mm:n.getMinutes()},tz:2};
+  }
+}
+function setMoment(dt,tm,tz,place,lat,lon){
+  $("in-date").value=dateInputValue(dt);
+  $("in-time").value=fmtClock(tm.hh,tm.mm);
+  $("in-tz").value=tz;$("in-place").value=place;
+  $("in-lat").value=lat;$("in-lon").value=lon;
+  state.calY=dt.y;state.calM=dt.m;
+  renderMoment();
+}
+function fillSignSelect(el,selected){
+  var h="",i;
+  for(i=0;i<12;i++)h+='<option value="'+i+'"'+(i===selected?" selected":"")+">"+SIGNS[i].g+" "+SIGNS[i].n+"</option>";
+  el.innerHTML=h;
+}
+function splitLon(lon){
+  var s=signIndex(lon),within=norm(lon)-s*30;
+  var d=Math.floor(within),m=Math.round((within-d)*60);
+  if(m===60){m=0;d++;}
+  if(d===30){d=0;s=(s+1)%12;}
+  return {sign:s,deg:d,min:m};
+}
+
+function init(){
+  fillSignSelect($("cr-sign"),10);       /* Aquarius: Diana example default */
+  fillSignSelect($("lot-asc-sign"),0);   /* Aries */
+  fillSignSelect($("lot-sun-sign"),9);   /* Capricorn */
+  fillSignSelect($("lot-moon-sign"),1);  /* Taurus */
+  $("mansion-list").textContent=MANSIONS.map(function(n,i){return (i+1)+" "+n;}).join(" · ");
+
+  var now=cairoNow();
+  setMoment(now.dt,now.tm,now.tz,"القاهرة",30.0444,31.2357);
+  renderLots();
+
+  ["in-date","in-time","in-tz","in-place","in-lat","in-lon"].forEach(function(id){
+    $(id).addEventListener("input",renderMoment);
+    $(id).addEventListener("change",renderMoment);
+  });
+  $("btn-now").addEventListener("click",function(){
+    var n=cairoNow();setMoment(n.dt,n.tm,n.tz,"القاهرة",30.0444,31.2357);
+  });
+  $("btn-diana").addEventListener("click",function(){
+    setMoment({y:1961,m:7,d:1},{hh:19,mm:45},1,"ساندرينغهام، إنجلترا",52.83,0.51);
+    document.getElementById("moon").scrollIntoView({behavior:"smooth"});
+  });
+  $("in-manual-sun").addEventListener("change",function(){
+    $("in-sunrise-manual").disabled=!this.checked;
+    $("in-sunset-manual").disabled=!this.checked;
+    renderMoment();
+  });
+  ["in-sunrise-manual","in-sunset-manual"].forEach(function(id){
+    $(id).addEventListener("input",renderMoment);
+  });
+  $("in-month").addEventListener("change",function(){
+    var p=this.value.split("-");
+    if(p.length===2){state.calY=+p[0];state.calM=+p[1];renderCalendar();}
+  });
+  $("cal-prev").addEventListener("click",function(){
+    state.calM--;if(state.calM<1){state.calM=12;state.calY--;}renderCalendar();
+  });
+  $("cal-next").addEventListener("click",function(){
+    state.calM++;if(state.calM>12){state.calM=1;state.calY++;}renderCalendar();
+  });
+  ["cr-sign","cr-deg","cr-min","cr-speed"].forEach(function(id){
+    $(id).addEventListener("input",renderCrisis);
+    $(id).addEventListener("change",renderCrisis);
+  });
+  $("cr-from-moment").addEventListener("click",function(){
+    var p=splitLon(state.moonL);
+    $("cr-sign").value=p.sign;$("cr-deg").value=p.deg;$("cr-min").value=p.min;
+    $("cr-speed").value=state.speed.toFixed(2);
+    renderCrisis();
+  });
+  $("cr-diana").addEventListener("click",function(){
+    $("cr-sign").value=10;$("cr-deg").value=25;$("cr-min").value=2;
+    renderCrisis();
+  });
+  ["lot-asc-sign","lot-asc-deg","lot-asc-min","lot-sun-sign","lot-sun-deg","lot-sun-min",
+   "lot-moon-sign","lot-moon-deg","lot-moon-min"].forEach(function(id){
+    $(id).addEventListener("input",renderLots);
+    $(id).addEventListener("change",renderLots);
+  });
+  $("lot-from-moment").addEventListener("click",function(){
+    var s=splitLon(state.sunL),mo=splitLon(state.moonL);
+    $("lot-sun-sign").value=s.sign;$("lot-sun-deg").value=s.deg;$("lot-sun-min").value=s.min;
+    $("lot-moon-sign").value=mo.sign;$("lot-moon-deg").value=mo.deg;$("lot-moon-min").value=mo.min;
+    renderLots();
+  });
+}
+init();
+})();
+</script>
+</body>
+</html>
